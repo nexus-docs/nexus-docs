@@ -1,0 +1,28 @@
+---
+title: "Integrations"
+summary: "Connect Nexus Docs to external systems for content automation, source control, issues, and workflow triggers."
+access_tier: public
+product: platform
+status: published
+owner: maintainer
+tags: [integrations, automation]
+nav_order: 6
+---
+
+# Integrations
+
+Nexus Docs can run as a simple file-based documentation site, but it also includes integration points for teams that want docs to participate in their existing workflow.
+
+Use integrations when you want to:
+
+- Keep documentation content in a Git repository
+- Trigger cache invalidation and search reindexing after content changes
+- Grant user access from billing, license, CRM, or partner systems
+- Create issue reports in the source repository
+- Sync external customer or permission data into Nexus Docs
+
+<ExtensionGrid path="integrations" columns={2} />
+
+<Admonition type="info" title="Keep the default path simple">
+Git-backed automation is optional. A small installation can start with local `content/` files and add webhook-driven workflows later.
+</Admonition>

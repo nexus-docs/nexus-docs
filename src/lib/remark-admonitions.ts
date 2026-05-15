@@ -59,7 +59,7 @@ function mapType(raw: string): string {
 }
 
 export function remarkAdmonitions() {
-  return (tree: { type: string; children: Array<{ type: string; value?: string }> }) => {
+  return () => {
     // We operate on the raw MDX string before AST parsing
     // This is actually a string preprocessor, not a true remark plugin
     // But it integrates cleanly with MDXRemote

@@ -124,11 +124,11 @@ export function DocPageJsonLd({
             about: {
               "@type": "SoftwareApplication",
               name: product,
-              applicationCategory: "Magento 2 Extension",
-              operatingSystem: "Magento 2",
+              applicationCategory: "DeveloperApplication",
+              operatingSystem: "Web",
               offers: {
                 "@type": "Offer",
-                category: "Extension",
+                category: "Open source software",
               },
             },
           }),
@@ -177,11 +177,11 @@ export function SoftwareJsonLd({
         name,
         description,
         url,
-        applicationCategory: "Magento 2 Extension",
-        operatingSystem: "Magento 2.4+",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
         offers: {
           "@type": "Offer",
-          category: "Extension",
+          category: "Open source software",
         },
         author: {
           "@type": "Organization",

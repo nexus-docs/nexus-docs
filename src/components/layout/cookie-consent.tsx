@@ -251,7 +251,7 @@ export function CookieConsent() {
           {/* Privacy link */}
           <p className="mt-3 text-[11px] text-[var(--color-text-muted)]">
             See our{" "}
-            <Link href="/docs/partnership" className="underline hover:text-[var(--color-text-secondary)]">
+            <Link href="/docs/privacy" className="underline hover:text-[var(--color-text-secondary)]">
               privacy policy
             </Link>{" "}
             for more information.

@@ -14,9 +14,9 @@ interface Announcement {
 // Configure announcements here — newest first
 const announcements: Announcement[] = [
   {
-    id: "gdpr-v2-2026-03",
-    message: "New: GDPR Compliance Suite v2.0 released with automated data processing records",
-    link: { href: "/docs/extensions/compliance/gdpr-suite", label: "Read the docs →" },
+    id: "self-docs-2026-05",
+    message: "Nexus Docs now documents its own content, rendering, navigation, and access-control model.",
+    link: { href: "/docs/getting-started", label: "Read the docs" },
     type: "new",
   },
 ];

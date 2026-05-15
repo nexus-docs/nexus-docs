@@ -1,29 +1,36 @@
 ---
-title: "Example: Partner-Only Content"
-summary: "Internal page visible only to partner-tier users and above. Used as a working example of higher-tier gating."
+title: "Partner-Only Page Example"
+summary: "A live example page that demonstrates partner-tier locking and higher-tier inheritance."
 access_tier: partner
 product: platform
 status: published
 owner: maintainer
 tags: [example, access-control]
-nav_order: 4
-nav_hidden: false
+nav_order: 7
 ---
 
-# Partner-Only Content
+# Partner-Only Page Example
 
-This page is `access_tier: partner` — visible to partner, gold_partner, platinum_partner, and admin users. **Client and anonymous users see a locked stub instead.**
+This page demonstrates a higher-tier documentation page.
 
-## When to use
+It uses:
 
-- Internal roadmaps you want to share with strategic partners but not customers
-- Pricing tier details that you don't want indexed publicly
-- Implementation guides for integration partners
+```yaml
+access_tier: partner
+product: platform
+```
 
-## Try it
+Users at partner tier or above can read it. Client-tier and anonymous users see a locked page.
 
-Sign in as `partner@example.com` / `password123` (the seeded partner user) and reload — you'll see this content. Sign out and you'll see the locked state.
+## When to use this pattern
 
-<Admonition type="info" title="Tier inheritance">
-Higher tiers automatically inherit access to lower-tier content. Anyone at <code>partner</code> rank or above (20+) can read this page. Extension checks are skipped at partner-rank and above.
-</Admonition>
+Use partner-only pages for information that should be shared with trusted implementation partners but not with every customer.
+
+Examples include:
+
+- Partner onboarding notes
+- Integration playbooks
+- Commercial implementation guidance
+- Roadmap context for strategic collaborators
+
+Partner-tier users bypass product and extension checks, so a partner can read partner-level content across product areas.

@@ -5,6 +5,7 @@ import { logAudit } from "@/lib/audit";
 import { getDocBySlug } from "@/lib/content";
 import { sendEmailDirect } from "@/lib/email/send";
 import { accessApprovedEmail } from "@/lib/email/templates";
+import { getResolvedTierRank } from "@/lib/acl/server-tiers";
 
 export async function POST(
   request: NextRequest,
@@ -48,17 +49,17 @@ export async function POST(
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
 
-  // Apply permissions based on requested tier
-  if (
-    accessRequest.tierRequested === "partner" ||
-    accessRequest.tierRequested === "admin"
-  ) {
-    // Tier upgrade — partners/admins get access to everything
+  const requestedRank = await getResolvedTierRank(accessRequest.tierRequested);
+  const clientRank = await getResolvedTierRank("client");
+
+  // Apply permissions based on requested tier. Client-rank requests grant
+  // product/extension access; higher ranks upgrade the user tier directly.
+  if (requestedRank > clientRank) {
     await prisma.user.update({
       where: { id: accessRequest.requesterId },
       data: { tier: accessRequest.tierRequested },
     });
-  } else if (accessRequest.tierRequested === "client") {
+  } else if (requestedRank === clientRank) {
     // Client tier — grant extension-level permissions.
     // Mirror checkExtensionAccess: a doc may be gated by either explicit
     // extensions[] OR its product field (when product != "platform").

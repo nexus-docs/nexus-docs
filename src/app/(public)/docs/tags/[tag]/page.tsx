@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllDocs } from "@/lib/content";
-import { auth } from "@/lib/auth";
+import { getOptionalSession } from "@/lib/auth/safe-auth";
 import { prisma } from "@/lib/db";
 import { canAccessDoc, getUserACLContext } from "@/lib/acl";
 
@@ -64,7 +64,7 @@ export default async function TagPage({ params }: TagPageProps) {
   if (docs.length === 0) notFound();
 
   // Filter docs the current user is allowed to see
-  const session = await auth();
+  const session = await getOptionalSession();
   let aclUser = null;
   if (session?.user) {
     const permissions = await prisma.userPermission.findMany({

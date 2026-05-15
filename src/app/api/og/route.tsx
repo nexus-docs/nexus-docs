@@ -9,7 +9,7 @@ export async function GET(request: NextRequest) {
   const slug = searchParams.get("slug") || "";
 
   let title = "nexus Docs";
-  let summary = "Magento 2 Extension Documentation & Partner Portal";
+  let summary = "Self-hosted documentation with Markdown, MDX, access control, search, and admin workflows.";
   let product = "";
   let tags: string[] = [];
 

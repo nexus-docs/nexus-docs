@@ -26,7 +26,11 @@ export async function processReindex(job: Job<ReindexData>) {
       const raw = await fs.readFile(filePath, "utf-8");
       const { data, content } = matter(raw);
       const relative = path.relative(contentDir, filePath);
-      const slug = relative.replace(/\\/g, "/").replace(/\/index\.md$/, "").replace(/\.mdx?$/, "");
+      const slug = relative
+        .replace(/\\/g, "/")
+        .replace(/\/index\.mdx?$/, "")
+        .replace(/^index\.mdx?$/, "")
+        .replace(/\.mdx?$/, "");
       const stat = await fs.stat(filePath);
 
       if (data.status === "draft") continue;

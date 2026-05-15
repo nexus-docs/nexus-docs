@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { FileText, Lock } from "lucide-react";
 import { searchClient, DOCS_INDEX } from "@/lib/meilisearch/client";
-import { auth } from "@/lib/auth";
+import { getOptionalSession } from "@/lib/auth/safe-auth";
 import { getAccessFilter } from "@/lib/acl";
 import { prisma } from "@/lib/db";
 import type { AccessTier } from "@/lib/content";
@@ -36,7 +36,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   if (q?.trim()) {
     try {
       // Get user ACL
-      const session = await auth();
+      const session = await getOptionalSession();
       let userACL: { tier: AccessTier; extensions: string[] } | null = null;
 
       if (session?.user) {

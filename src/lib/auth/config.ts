@@ -6,9 +6,27 @@ import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/db";
 import "@/lib/auth/types";
 
+function isJwtSessionError(error: Error) {
+  return (error as Error & { type?: string }).type === "JWTSessionError";
+}
+
 export const authConfig: NextAuthConfig = {
   adapter: PrismaAdapter(prisma) as NextAuthConfig["adapter"],
   session: { strategy: "jwt" },
+  logger: {
+    error(error) {
+      if (isJwtSessionError(error)) return;
+      console.error(error);
+    },
+    warn(code) {
+      console.warn(`[auth][warn] ${code}`);
+    },
+    debug(message, metadata) {
+      if (process.env.AUTH_DEBUG === "true") {
+        console.debug(`[auth][debug] ${message}`, metadata ?? "");
+      }
+    },
+  },
   pages: {
     signIn: "/auth/signin",
   },

@@ -56,6 +56,10 @@ function collectFrontmatterRedirects(): { source: string; destination: string; p
 
 const nextConfig: NextConfig = {
   output: "standalone",
+  outputFileTracingRoot: process.cwd(),
+  turbopack: {
+    root: process.cwd(),
+  },
   images: {
     remotePatterns: [
       {
@@ -83,37 +87,6 @@ const nextConfig: NextConfig = {
       {
         source: "/docs/:path*.md",
         destination: "/docs/:path*",
-        permanent: true,
-      },
-
-      // Old top-level /extensions/* (without /docs/ prefix)
-      {
-        source: "/extensions/:path*",
-        destination: "/docs/extensions/:path*",
-        permanent: true,
-      },
-
-      // SEO suite — old flat URLs (mkdocs era) → new nested structure.
-      // The advisor folder was renamed (advisor-ai → ai-advisor), so it
-      // gets a specific rule before the generic seo-* wildcard catch-all.
-      {
-        source: "/docs/extensions/seo-advisor-ai/:path*",
-        destination: "/docs/extensions/seo/ai-advisor/:path*",
-        permanent: true,
-      },
-      {
-        source: "/docs/extensions/seo-advisor-ai",
-        destination: "/docs/extensions/seo/ai-advisor",
-        permanent: true,
-      },
-      {
-        source: "/docs/extensions/seo-:slug/:path*",
-        destination: "/docs/extensions/seo/:slug/:path*",
-        permanent: true,
-      },
-      {
-        source: "/docs/extensions/seo-:slug",
-        destination: "/docs/extensions/seo/:slug",
         permanent: true,
       },
 

@@ -1,0 +1,127 @@
+---
+title: "MDX Components"
+summary: "Render callouts, videos, code tabs, collapsibles, protected blocks, and child-page grids inside documentation pages."
+access_tier: public
+product: platform
+status: published
+owner: maintainer
+tags: [mdx, components]
+nav_order: 1
+---
+
+# MDX Components
+
+MDX pages can use registered React components directly in the document body. Components are registered in `src/components/markdown/mdx-renderer.tsx`.
+
+## Admonition
+
+<Admonition type="tip" title="Rendered callout">
+Use callouts for warnings, notes, tips, and important context that should stand apart from the main flow.
+</Admonition>
+
+```mdx
+<Admonition type="tip" title="Rendered callout">
+Use callouts for warnings, notes, tips, and important context.
+</Admonition>
+```
+
+Supported types:
+
+```text
+note, tip, info, warning, danger, success
+```
+
+## MkDocs admonitions
+
+MkDocs-style admonitions are preprocessed before MDX rendering.
+
+```md
+!!! warning "Production secret"
+    Never ship the seeded admin password to production.
+```
+
+The renderer converts that to an `Admonition` component.
+
+Collapsible MkDocs syntax is also supported:
+
+```md
+??? note "Details"
+    This content becomes a collapsible block.
+```
+
+Both `???` and `???+` currently render as collapsible blocks. The open-by-default marker is not preserved by the current preprocessor.
+
+## Collapsible
+
+<Collapsible title="Rendered collapsible">
+This content is available after the user opens the section.
+</Collapsible>
+
+```mdx
+<Collapsible title="Rendered collapsible">
+This content is available after the user opens the section.
+</Collapsible>
+```
+
+## Protected
+
+The `Protected` component gates a subsection inside an otherwise visible page.
+
+<Protected tier="partner" label="Partner">
+This text is visible only to partner-tier users and above.
+</Protected>
+
+```mdx
+<Protected tier="partner" label="Partner">
+This text is visible only to partner-tier users and above.
+</Protected>
+```
+
+Use page-level `access_tier` when the whole page should be gated. Use `Protected` when only one section needs stronger access.
+
+## VideoEmbed
+
+```mdx
+<VideoEmbed
+  src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+  title="Release walkthrough"
+/>
+```
+
+The component supports YouTube and Vimeo URLs. You can also set a `video` value in frontmatter to render the video above the document body.
+
+## ExtensionGrid
+
+`ExtensionGrid` renders direct child docs beneath a path.
+
+```mdx
+<ExtensionGrid path="authoring" columns={2} />
+```
+
+It only includes published, visible, direct children. The grid uses `title`, `summary`, `slug`, and `nav_order` from each child page.
+
+## Code blocks and code tabs
+
+Plain fenced code blocks are rendered by the custom code block component and include copy behavior.
+
+````md
+```bash
+docker compose up -d --build
+```
+````
+
+`CodeTabs` can group examples:
+
+````mdx
+<CodeTabs labels={["Docker", "Node"]}>
+
+```bash
+docker compose up -d --build
+```
+
+```bash
+npm run dev
+```
+
+</CodeTabs>
+````

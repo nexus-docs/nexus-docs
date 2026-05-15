@@ -1,0 +1,63 @@
+---
+title: "Rendering Model"
+summary: "How a document request becomes metadata, layout, MDX output, table of contents, and page controls."
+access_tier: public
+product: platform
+status: published
+owner: maintainer
+tags: [rendering, mdx]
+nav_order: 3
+---
+
+# Rendering Model
+
+The document page route is `src/app/(public)/docs/[...slug]/page.tsx`. It turns a URL into a fully rendered documentation page.
+
+## Request flow
+
+1. The route receives the slug from `/docs/[...slug]`.
+2. `getDocBySlug()` finds the matching `.md` or `.mdx` file.
+3. `gray-matter` splits frontmatter from the Markdown body.
+4. `validateFrontmatter()` validates the metadata schema.
+5. The current session is loaded.
+6. `checkAccess()` decides whether the viewer can read the page.
+7. `getAllDocs()` and `buildNavTree()` create the viewer-specific menu.
+8. `getScopedNav()` narrows the sidebar to the current section.
+9. `MdxRenderer` renders the Markdown and MDX body.
+10. Page controls render around the body: metadata, breadcrumbs, table of contents, feedback, report issue, previous/next, progress bar, and scroll-to-top.
+
+## Markdown renderer
+
+`MdxRenderer` uses:
+
+- `next-mdx-remote/rsc` for server-side MDX rendering
+- `remark-gfm` for GitHub-flavored Markdown tables, task lists, and strikethrough
+- `rehype-slug` for heading IDs
+- `rehype-autolink-headings` for clickable heading anchors
+- `preprocessAdmonitions()` for MkDocs and Docusaurus-style callouts
+- Custom components such as `Admonition`, `CodeTabs`, `Collapsible`, `Protected`, `ExtensionGrid`, and `VideoEmbed`
+
+## Page chrome
+
+The app renders more than the Markdown body:
+
+| Area | Source |
+|---|---|
+| Browser metadata | Frontmatter plus breadcrumb titles |
+| Sidebar | `buildNavTree()` and `getScopedNav()` |
+| Breadcrumbs | Current slug segments |
+| Video block | `video` frontmatter field |
+| Deprecation banner | `status: deprecated` |
+| Table of contents | Rendered headings in the page |
+| Feedback and issue links | Authenticated client-tier users and above |
+| Previous and next links | Current scoped sidebar order |
+
+<Admonition type="info" title="Rendering is access-aware">
+The same document can render as full content, a locked access page, or a 404 depending on the viewer and the page's access tier.
+</Admonition>
+
+## Rendering a section grid
+
+This page is part of the `rendering` section. The grid below is rendered by the same MDX component available to your own docs:
+
+<ExtensionGrid path="rendering" columns={2} />

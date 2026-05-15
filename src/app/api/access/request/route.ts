@@ -6,10 +6,11 @@ import { logAudit } from "@/lib/audit";
 import { enforceRateLimit } from "@/lib/rate-limit";
 import { sendEmailDirect } from "@/lib/email/send";
 import { accessRequestNotificationEmail } from "@/lib/email/templates";
+import { getResolvedTier } from "@/lib/acl/server-tiers";
 
 const requestSchema = z.object({
   pagePath: z.string().min(1),
-  tierRequested: z.enum(["client", "partner", "admin"]),
+  tierRequested: z.string().min(1),
   message: z.string().optional(),
 });
 
@@ -37,6 +38,13 @@ export async function POST(request: NextRequest) {
   }
 
   const { pagePath, tierRequested, message } = parsed.data;
+  const tier = await getResolvedTier(tierRequested);
+  if (!tier || tier.name === "public") {
+    return NextResponse.json(
+      { error: "Invalid tier requested", tierRequested },
+      { status: 400 }
+    );
+  }
 
   const existing = await prisma.accessRequest.findFirst({
     where: {

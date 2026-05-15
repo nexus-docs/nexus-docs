@@ -5,6 +5,7 @@ const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Nexus Docs";
 const footerLinks = {
   Docs: [
     { label: "Browse", href: "/docs" },
+    { label: "About", href: "/docs/about" },
     { label: "Tags", href: "/docs/tags" },
     { label: "Search", href: "/search" },
   ],

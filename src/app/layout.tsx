@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Suspense } from "react";
 import { SearchDialog } from "@/components/search/search-dialog";
 import { CookieConsent } from "@/components/layout/cookie-consent";
@@ -15,19 +16,19 @@ const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "nexus Docs";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — Extension Documentation & Partner Portal`,
+    default: `${siteName} — Self-hosted Documentation Portal`,
     template: `%s | ${siteName}`,
   },
   description:
-    "Official documentation for nexus Magento 2 extensions. Installation guides, configuration, usage, and developer resources.",
+    "Self-hosted documentation with Markdown, MDX, access control, search, feedback, and admin workflows.",
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteUrl,
     siteName,
-    title: `${siteName} — Extension Documentation & Partner Portal`,
+    title: `${siteName} — Self-hosted Documentation Portal`,
     description:
-      "Official documentation for nexus Magento 2 extensions. Installation guides, configuration, usage, and developer resources.",
+      "Self-hosted documentation with Markdown, MDX, access control, search, feedback, and admin workflows.",
     images: [
       {
         url: `${siteUrl}/api/og`,
@@ -57,8 +58,8 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   icons: {
-    icon: "/images/nexus-favicon-192.png",
-    apple: "/images/nexus-favicon-192.png",
+    icon: "/favicon.svg",
+    apple: "/favicon.svg",
   },
   verification: {
     google: process.env.GOOGLE_SITE_VERIFICATION || undefined,
@@ -76,8 +77,9 @@ export default function RootLayout({
         <meta name="theme-color" content="#ea580c" />
         <meta name="color-scheme" content="light" />
         <meta name="msapplication-TileColor" content="#ea580c" />
-        {/* Google Consent Mode v2 — set defaults BEFORE GTM loads */}
-        <script
+        <Script
+          id="google-consent-defaults"
+          strategy="beforeInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -96,7 +98,9 @@ export default function RootLayout({
           }}
         />
         {process.env.NEXT_PUBLIC_GTM_ID && (
-          <script
+          <Script
+            id="google-tag-manager"
+            strategy="afterInteractive"
             dangerouslySetInnerHTML={{
               __html: `
                 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':

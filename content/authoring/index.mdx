@@ -1,0 +1,60 @@
+---
+title: "Authoring Docs"
+summary: "How to organize documentation files, write Markdown or MDX, and keep pages maintainable."
+access_tier: public
+product: platform
+status: published
+owner: maintainer
+tags: [authoring, content]
+nav_order: 2
+---
+
+# Authoring Docs
+
+The rendered documentation source is the `content/` directory. Every `.md` and `.mdx` file inside that tree is discovered by the content loader.
+
+## File paths become routes
+
+| File | Route | Slug |
+|---|---|---|
+| `content/getting-started.md` | `/docs/getting-started` | `getting-started` |
+| `content/authoring/index.mdx` | `/docs/authoring` | `authoring` |
+| `content/authoring/frontmatter.md` | `/docs/authoring/frontmatter` | `authoring/frontmatter` |
+| `content/rendering/components.mdx` | `/docs/rendering/components` | `rendering/components` |
+
+Use folder `index.md` or `index.mdx` files when a section should have its own landing page.
+
+## Markdown and MDX
+
+Use `.md` for straightforward prose and `.mdx` when you want React components in the page body. Both extensions go through the same loader, validation, ACL checks, and navigation builder.
+
+```text
+content/
+  getting-started.md
+  authoring/
+    index.mdx
+    frontmatter.md
+    navigation.md
+  rendering/
+    index.mdx
+    components.mdx
+```
+
+## Section pages
+
+A section page is just an index file in a folder. It can contain normal content, or it can render a grid of its direct child pages:
+
+<ExtensionGrid path="authoring" columns={2} />
+
+## Authoring rules
+
+- Keep one topic per page.
+- Use `summary` as the search and SEO description.
+- Use `nav_order` for predictable menu order.
+- Use `nav_hidden: true` for pages that should be reachable by URL but absent from menus.
+- Use `status: draft` while writing. Drafts are hidden unless the viewer is an admin.
+- Use `status: deprecated` when a page should remain visible with a warning banner.
+
+<Admonition type="tip" title="Use the system to explain the system">
+If you want to demonstrate a component, prefer rendering the real component in the docs and then showing the source snippet below it.
+</Admonition>

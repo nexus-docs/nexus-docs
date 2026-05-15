@@ -25,8 +25,8 @@ function slugFromFilePath(filePath: string, contentDir: string): string {
   const relative = path.relative(contentDir, filePath);
   return relative
     .replace(/\\/g, "/")
-    .replace(/\/index\.md$/, "")
-    .replace(/^index\.md$/, "")
+    .replace(/\/index\.mdx?$/, "")
+    .replace(/^index\.mdx?$/, "")
     .replace(/\.mdx?$/, "");
 }
 

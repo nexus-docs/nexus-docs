@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Shield, Zap, Code } from "lucide-react";
+import { ArrowRight, BookOpen, Shield, Zap, Code, GitBranch, SearchCheck } from "lucide-react";
 import { OrganizationJsonLd, WebSiteJsonLd } from "@/components/seo/json-ld";
 
 export const metadata: Metadata = {
-  title: "nexus Docs — Magento 2 Extension Documentation",
+  title: "Nexus Docs — Self-hosted Documentation Portal",
   description:
-    "Official documentation for nexus Magento 2 extensions. Find installation guides, configuration help, usage instructions, and developer resources.",
+    "A self-hosted documentation system with Markdown, MDX, access control, search, and admin workflows.",
   alternates: {
     canonical: "/",
   },
@@ -15,31 +15,45 @@ export const metadata: Metadata = {
 const features = [
   {
     icon: BookOpen,
-    title: "Extension Docs",
+    title: "File-based Docs",
     description:
-      "Detailed guides for every nexus extension — installation, configuration, and usage.",
-    href: "/docs/extensions",
+      "Write Markdown or MDX under content/ and let the app build routes, metadata, and menus.",
+    href: "/docs/authoring",
   },
   {
     icon: Shield,
-    title: "Speed Suite",
+    title: "Tiered Access",
     description:
-      "Optimized Indexes, STOP Protocol, and Preloaders — dramatically faster Magento 2.",
-    href: "/docs/extensions/speed",
+      "Gate pages by public, client, partner, and admin tiers with product-level permissions.",
+    href: "/docs/access-control",
   },
   {
     icon: Zap,
-    title: "Trident Velocity Engine",
+    title: "MDX Rendering",
     description:
-      "High-performance HTTP caching and reverse proxy built in Rust. Sub-millisecond response times.",
-    href: "/docs/trident",
+      "Render callouts, protected sections, videos, grids, collapsibles, and code examples.",
+    href: "/docs/rendering/components",
   },
   {
     icon: Code,
+    title: "Git Workflow",
+    description:
+      "Trigger content refreshes from GitLab push and merge request events.",
+    href: "/docs/integrations/gitlab",
+  },
+  {
+    icon: SearchCheck,
+    title: "Modern SEO",
+    description:
+      "Generate clean URLs, canonical metadata, OpenGraph images, JSON-LD, and sitemaps.",
+    href: "/docs/seo",
+  },
+  {
+    icon: GitBranch,
     title: "Open Source",
     description:
-      "Free PHP libraries, developer tools, and Magento 2 modules.",
-    href: "/docs/open-source",
+      "Self-host the full stack and keep your documentation workflow in git.",
+    href: "/docs/getting-started",
   },
 ];
 
@@ -56,12 +70,12 @@ export default function HomePage() {
       <section className="border-b border-[var(--color-border)] bg-gradient-to-b from-brand-50/50 to-[var(--color-surface)] dark:from-brand-950/30">
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 text-center">
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            nexus{" "}
+            Nexus{" "}
             <span className="text-brand-600">Documentation</span>
           </h1>
           <p className="mt-4 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
-            Everything you need to install, configure, and get the most out of
-            nexus Magento 2 extensions.
+            A self-hosted documentation portal for teams that need public docs,
+            gated docs, search, feedback, and admin workflows in one system.
           </p>
           <div className="mt-8 flex justify-center gap-4">
             <Link
@@ -72,10 +86,10 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
-              href="/search"
+              href="/docs/about"
               className="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-6 py-3 text-sm font-medium hover:bg-[var(--color-surface-secondary)] transition-colors"
             >
-              Search
+              About
             </Link>
           </div>
         </div>
@@ -83,7 +97,7 @@ export default function HomePage() {
 
       {/* Features */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((feature) => (
             <Link
               key={feature.href}

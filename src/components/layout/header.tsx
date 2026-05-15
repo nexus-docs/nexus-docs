@@ -1,16 +1,11 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { MegaMenu } from "./mega-menu";
-import { auth } from "@/lib/auth";
+import { getOptionalSession } from "@/lib/auth/safe-auth";
 import { SignOutButton } from "./sign-out-button";
 
 export async function Header() {
-  let session = null;
-  try {
-    session = await auth();
-  } catch {
-    // Auth unavailable (no database, etc.)
-  }
+  const session = await getOptionalSession();
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--color-border)] bg-[var(--color-surface)]/95 backdrop-blur supports-[backdrop-filter]:bg-[var(--color-surface)]/80">

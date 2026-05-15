@@ -1,37 +1,42 @@
 ---
 title: "Getting Started"
-summary: "How to clone, configure, and run Nexus Docs locally."
+summary: "Run Nexus Docs locally, seed the database, and add your first documentation page."
 access_tier: public
 product: platform
 status: published
 owner: maintainer
-tags: [setup, install]
+tags: [setup, local-development]
 nav_order: 1
 ---
 
 # Getting Started
 
+Nexus Docs runs as a Next.js application with Postgres, Redis, MeiliSearch, and an optional worker process. The Docker Compose setup is the fastest way to run the full stack.
+
 ## Prerequisites
 
-- Docker 24+ and Docker Compose
-- ~2 GB RAM
-- Optional: a domain + DNS access if you want HTTPS via Let's Encrypt
+- Docker 24 or newer
+- Docker Compose
+- About 2 GB of available memory
+- A copy of `.env.example`
 
-## 1. Clone and configure
+## Configure the app
 
 ```bash
-git clone https://github.com/jakwinkler/nexus-docs.git
-cd nexus-docs
 cp .env.example .env
 ```
 
-Edit `.env` and set at minimum:
+Set at least these values before production use:
 
-- `AUTH_SECRET` — generate with `openssl rand -base64 32`
-- `MEILISEARCH_KEY` — generate with `openssl rand -base64 32` (production refuses to start without it)
-- `NEXTAUTH_URL` — the URL users will hit, e.g. `https://docs.example.com`
+| Variable | Purpose |
+|---|---|
+| `AUTH_SECRET` | JWT/session signing secret. Generate with `openssl rand -base64 32`. |
+| `NEXTAUTH_URL` | Public URL of the app, for example `http://localhost:3333` locally. |
+| `MEILISEARCH_KEY` | Search API key. Production refuses to start without a real value. |
+| `DATABASE_URL` | Postgres connection string. The Compose file provides a local default. |
+| `REDIS_URL` | Optional Redis connection for BullMQ worker queues such as email, webhooks, GitLab sync, ACL sync, and reindex jobs. |
 
-## 2. First boot
+## Start the stack
 
 ```bash
 docker compose up -d --build
@@ -39,40 +44,63 @@ docker compose exec app npx prisma migrate deploy
 docker compose exec app npx prisma db seed
 ```
 
-App is now at http://localhost:3333.
+The app is exposed at:
 
-## 3. Sign in and change the default password
+```text
+http://localhost:3333
+```
 
-Default credentials: `admin@example.com` / `password123`.
+The default seeded admin account is:
 
-Go to **Dashboard → Account** and change the password immediately.
+```text
+admin@example.com / password123
+```
 
-## 4. Add content
+Change that password immediately from the account page before exposing the app.
 
-Drop Markdown files into `content/`. Each file becomes a page. Frontmatter controls access:
+## Add your first page
+
+Create a Markdown file under `content/`:
 
 ```yaml
 ---
-title: "My first page"
-summary: "Short description for SEO."
+title: "My First Page"
+summary: "A short description used for metadata and search results."
 access_tier: public
 product: platform
 status: published
 owner: maintainer
 tags: [example]
+nav_order: 10
 ---
 
-# Hello world
+# My First Page
 
-Standard markdown here.
+Write normal Markdown here.
 ```
 
-After adding content, reindex:
+Save it as:
+
+```text
+content/my-first-page.md
+```
+
+It becomes available at:
+
+```text
+/docs/my-first-page
+```
+
+## Reindex search
+
+After adding or changing content, rebuild the search index:
 
 ```bash
 docker compose exec worker npx tsx scripts/reindex.ts
 ```
 
-## 5. Going to production
+For a quick content-only check, run:
 
-See the [deployment guide](/docs/deployment) for SSL, SMTP, GitLab OAuth, and ongoing maintenance.
+```bash
+npx tsx scripts/validate-content.ts
+```

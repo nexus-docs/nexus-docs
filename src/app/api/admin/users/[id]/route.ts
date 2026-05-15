@@ -3,6 +3,7 @@ import { z } from "zod";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { logAudit } from "@/lib/audit";
+import { getResolvedTier } from "@/lib/acl/server-tiers";
 
 export async function GET(
   _request: NextRequest,
@@ -42,7 +43,7 @@ export async function GET(
 
 const updateSchema = z.object({
   name: z.string().optional(),
-  tier: z.enum(["public", "client", "partner", "admin"]).optional(),
+  tier: z.string().min(1).optional(),
 });
 
 export async function PATCH(
@@ -66,6 +67,13 @@ export async function PATCH(
   if (!parsed.success) {
     return NextResponse.json(
       { error: "Invalid data", details: parsed.error.flatten() },
+      { status: 400 }
+    );
+  }
+
+  if (parsed.data.tier && !(await getResolvedTier(parsed.data.tier))) {
+    return NextResponse.json(
+      { error: "Unknown tier", tier: parsed.data.tier },
       { status: 400 }
     );
   }

@@ -13,9 +13,7 @@ import {
   getContentDir,
 } from "../loader";
 
-// These tests run against the starter content shipped with the OSS repo
-// (content/index.md, getting-started.md, content-model.md, example-gated.md).
-// If you've replaced the content directory, update the slugs / counts below.
+// These tests run against the self-documenting content shipped with the OSS repo.
 
 describe("getContentDir", () => {
   it("returns CONTENT_DIR env var when set", () => {
@@ -45,6 +43,13 @@ describe("getDocBySlug", () => {
     const doc = await getDocBySlug(["example-gated"]);
     expect(doc).not.toBeNull();
     expect(doc!.access_tier).toBe("client");
+  });
+
+  it("loads an MDX section index without index in the slug", async () => {
+    const doc = await getDocBySlug(["authoring"]);
+    expect(doc).not.toBeNull();
+    expect(doc!.slug).toBe("authoring");
+    expect(doc!.title).toBe("Authoring Docs");
   });
 
   it("returns content body", async () => {

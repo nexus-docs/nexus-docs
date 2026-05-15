@@ -140,11 +140,10 @@ export function buildNavTree(
  * Get the sidebar nav scoped to the current URL path.
  * Returns the nearest section with a "← Parent" back-link at the top.
  *
- * For /docs/extensions/compliance/gdpr-suite:
- *   ← Compliance & Legal       (back-link to parent)
- *   GDPR Compliance Suite      (current section, active)
- *     Configuration
- *     Roadmap
+ * For /docs/authoring/frontmatter:
+ *   Authoring Docs             (current section, active)
+ *     Frontmatter Reference
+ *     Navigation Model
  */
 export function getScopedNav(fullNav: NavNode[], pathname: string): NavNode[] {
   const path = pathname.replace(/^\/docs\/?/, "");

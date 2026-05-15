@@ -1,27 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Globe,
   Shield,
-  ShoppingBag,
-  Image,
   Compass,
-  Truck,
   Code,
-  Package,
   BookOpen,
   ArrowRight,
-  Zap,
   Server,
   Layout,
-  Cpu,
+  GitBranch,
+  SearchCheck,
+  Users,
 } from "lucide-react";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://docs.example.com";
 
 export const metadata: Metadata = {
-  title: "Documentation — Magento 2 Extensions, Trident, and Open Source Tools",
-  description: "Browse documentation for nexus Magento 2 extensions (SEO, GDPR, Speed Suite), Trident Velocity Engine, and open-source PHP libraries. Installation guides, configuration, and developer resources.",
+  title: "Documentation — Nexus Docs",
+  description: "Learn how to run Nexus Docs, write content, render MDX components, build navigation from files, and configure access-controlled documentation.",
   alternates: {
     canonical: `${siteUrl}/docs`,
   },
@@ -29,42 +25,49 @@ export const metadata: Metadata = {
 
 const sections = [
   {
-    title: "Trident Velocity Engine",
-    description: "High-performance HTTP caching and reverse proxy built in Rust. Sub-millisecond response times.",
-    href: "/docs/trident",
-    icon: Zap,
+    title: "Start Here",
+    description: "Run the stack, seed the app, add your first page, and understand the operating loop.",
+    href: "/docs/getting-started",
+    icon: BookOpen,
     categories: [
-      { label: "Installation", href: "/docs/trident/install", icon: Server },
-      { label: "Configuration", href: "/docs/trident/configuration", icon: Cpu },
-      { label: "Web Servers", href: "/docs/trident/web-servers", icon: Layout },
-      { label: "Templates", href: "/docs/trident/templates", icon: Code },
-      { label: "Prism Dashboard", href: "/docs/trident/prism", icon: Compass },
+      { label: "Getting Started", href: "/docs/getting-started", icon: Server },
+      { label: "Operations", href: "/docs/operations", icon: Compass },
+      { label: "About", href: "/docs/about", icon: Users },
     ],
   },
   {
-    title: "Pro Extensions",
-    description: "Magento 2 extensions for SEO, compliance, and store optimisation.",
-    href: "/docs/extensions",
-    icon: ShoppingBag,
-    categories: [
-      { label: "Speed Suite", href: "/docs/extensions/speed", icon: Zap },
-      { label: "SEO Suite", href: "/docs/extensions/seo", icon: Globe },
-      { label: "Compliance & Legal", href: "/docs/extensions/compliance", icon: Shield },
-      { label: "Marketing", href: "/docs/extensions/marketing", icon: ShoppingBag },
-      { label: "Catalog & Products", href: "/docs/extensions/catalog", icon: ShoppingBag },
-      { label: "Media & Content", href: "/docs/extensions/media", icon: Image },
-      { label: "Search & Navigation", href: "/docs/extensions/search", icon: Compass },
-      { label: "Checkout & Shipping", href: "/docs/extensions/checkout", icon: Truck },
-    ],
-  },
-  {
-    title: "Open Source",
-    description: "Free PHP libraries, developer tools, and Magento 2 modules.",
-    href: "/docs/open-source",
+    title: "Authoring Content",
+    description: "Write Markdown or MDX, define frontmatter, and shape navigation through files.",
+    href: "/docs/authoring",
     icon: Code,
     categories: [
-      { label: "PHP Libraries & Tools", href: "/docs/open-source/php-libraries", icon: Code },
-      { label: "Magento 2 Modules", href: "/docs/open-source/magento", icon: Package },
+      { label: "Authoring Docs", href: "/docs/authoring", icon: BookOpen },
+      { label: "Frontmatter", href: "/docs/authoring/frontmatter", icon: Code },
+      { label: "Navigation Model", href: "/docs/authoring/navigation", icon: Compass },
+      { label: "MkDocs Headers", href: "/docs/authoring/headers", icon: BookOpen },
+    ],
+  },
+  {
+    title: "Rendering and Access",
+    description: "See how document requests become pages, components, locked states, and menus.",
+    href: "/docs/rendering",
+    icon: Layout,
+    categories: [
+      { label: "Rendering Model", href: "/docs/rendering", icon: Layout },
+      { label: "MDX Components", href: "/docs/rendering/components", icon: Code },
+      { label: "Access Control", href: "/docs/access-control", icon: Shield },
+    ],
+  },
+  {
+    title: "Automation and SEO",
+    description: "Connect GitLab workflows and ship crawlable, shareable, SEO-ready documentation.",
+    href: "/docs/integrations",
+    icon: GitBranch,
+    categories: [
+      { label: "Integrations", href: "/docs/integrations", icon: GitBranch },
+      { label: "GitLab Automation", href: "/docs/integrations/gitlab", icon: GitBranch },
+      { label: "Access Grant API", href: "/docs/integrations/access-api", icon: Shield },
+      { label: "Modern SEO Ready", href: "/docs/seo", icon: SearchCheck },
     ],
   },
 ];
@@ -74,11 +77,12 @@ export default function DocsIndexPage() {
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="text-center mb-12">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Documentation
+          Nexus Docs Documentation
         </h1>
         <p className="mt-3 text-lg text-[var(--color-text-secondary)] max-w-2xl mx-auto">
-          Guides, configuration references, and developer resources for all
-          nexus products.
+          Learn how the documentation system stores content, builds menus,
+          renders MDX, gates pages by access level, syncs with GitLab, and
+          ships SEO-ready public docs.
         </p>
       </div>
 
@@ -124,17 +128,29 @@ export default function DocsIndexPage() {
       {/* Quick links */}
       <div className="mt-10 flex flex-wrap justify-center gap-4">
         <Link
-          href="/docs/development-guidelines"
+          href="/docs/authoring/navigation"
           className="flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 py-2.5 text-sm hover:border-brand-400 transition-colors"
         >
           <BookOpen className="h-4 w-4 text-brand-600" />
-          Development Guidelines
+          How Menus Are Built
         </Link>
         <Link
-          href="/docs/partnership"
+          href="/docs/rendering/components"
           className="flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 py-2.5 text-sm hover:border-brand-400 transition-colors"
         >
-          Partnership Program
+          MDX Component Examples
+        </Link>
+        <Link
+          href="/docs/seo"
+          className="flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 py-2.5 text-sm hover:border-brand-400 transition-colors"
+        >
+          Modern SEO Ready
+        </Link>
+        <Link
+          href="/docs/about"
+          className="flex items-center gap-2 rounded-lg border border-[var(--color-border)] px-4 py-2.5 text-sm hover:border-brand-400 transition-colors"
+        >
+          About Nexus Docs
         </Link>
       </div>
     </div>

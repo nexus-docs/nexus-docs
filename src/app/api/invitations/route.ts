@@ -4,6 +4,7 @@ import crypto from "crypto";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { logAudit } from "@/lib/audit";
+import { getResolvedTier, getResolvedTierRank } from "@/lib/acl/server-tiers";
 
 const inviteSchema = z.object({
   email: z.string().email(),
@@ -13,11 +14,27 @@ const inviteSchema = z.object({
   expiresInDays: z.number().min(1).max(365).default(30),
 });
 
-// POST /api/invitations — Admin sends invitation (or Magento API call)
+function hasValidApiKey(request: NextRequest): boolean {
+  const configured = process.env.INVITATION_API_KEY;
+  const provided = request.headers.get("x-api-key");
+  if (!configured || !provided) return false;
+
+  const configuredDigest = crypto
+    .createHash("sha256")
+    .update(configured)
+    .digest();
+  const providedDigest = crypto
+    .createHash("sha256")
+    .update(provided)
+    .digest();
+
+  return crypto.timingSafeEqual(configuredDigest, providedDigest);
+}
+
+// POST /api/invitations — Admin sends invitation or API grants access.
 export async function POST(request: NextRequest) {
   // Auth: either admin session OR valid API key
-  const apiKey = request.headers.get("x-api-key");
-  const isApiCall = apiKey && apiKey === process.env.INVITATION_API_KEY;
+  const isApiCall = hasValidApiKey(request);
 
   if (!isApiCall) {
     const session = await auth();
@@ -42,6 +59,13 @@ export async function POST(request: NextRequest) {
   }
 
   const { email, extensions, tier, message, expiresInDays } = parsed.data;
+  const tierConfig = await getResolvedTier(tier);
+  if (!tierConfig) {
+    return NextResponse.json(
+      { error: "Unknown tier", tier },
+      { status: 400 }
+    );
+  }
 
   // Generate secure token
   const token = crypto.randomBytes(32).toString("hex");
@@ -68,8 +92,10 @@ export async function POST(request: NextRequest) {
     }
 
     // Upgrade tier if needed
-    const { getTierRank } = await import("@/lib/acl");
-    if (getTierRank(tier) > getTierRank(existingUser.tier)) {
+    if (
+      (await getResolvedTierRank(tier)) >
+      (await getResolvedTierRank(existingUser.tier))
+    ) {
       await prisma.user.update({
         where: { id: existingUser.id },
         data: { tier },

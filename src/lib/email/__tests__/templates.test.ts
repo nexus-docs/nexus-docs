@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 
 vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://docs.example.com");
 vi.stubEnv("NEXT_PUBLIC_SITE_NAME", "Test Docs");
@@ -82,10 +82,10 @@ describe("accessApprovedEmail", () => {
   it("includes page link when provided", () => {
     const result = accessApprovedEmail({
       tier: "client",
-      pagePath: "/docs/extensions/gdpr-suite",
+      pagePath: "/docs/access-control",
     });
 
-    expect(result.html).toContain("/docs/extensions/gdpr-suite");
+    expect(result.html).toContain("/docs/access-control");
   });
 });
 

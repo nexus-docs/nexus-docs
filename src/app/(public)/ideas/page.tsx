@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { auth } from "@/lib/auth";
+import { getOptionalSession } from "@/lib/auth/safe-auth";
 import { IdeaForm } from "./idea-form";
 
 export const metadata: Metadata = {
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function IdeasPage() {
-  const session = await auth();
+  const session = await getOptionalSession();
 
   if (!session?.user) {
     redirect(`/auth/signin?callbackUrl=${encodeURIComponent("/ideas")}`);

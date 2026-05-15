@@ -16,7 +16,7 @@ import { ReportIssue } from "@/components/issues/report-issue";
 import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import { PageProgressBar } from "@/components/ui/page-progress-bar";
 import { getDocBySlug, getAllDocs, buildNavTree, getScopedNav } from "@/lib/content";
-import { auth } from "@/lib/auth";
+import { getOptionalSession } from "@/lib/auth/safe-auth";
 import { checkAccess, getTierRank, getUserACLContext } from "@/lib/acl";
 import { prisma } from "@/lib/db";
 
@@ -51,7 +51,7 @@ export async function generateMetadata({
 
   // For non-public pages, check ACL before exposing metadata
   if (doc.access_tier !== "public") {
-    const session = await auth();
+    const session = await getOptionalSession();
     let aclUser = null;
     if (session?.user) {
       const permissions = await prisma.userPermission.findMany({
@@ -83,8 +83,8 @@ export async function generateMetadata({
     }
   }
 
-  // Build a rich title from breadcrumb path
-  // e.g. "Apache" → "Apache — Web Servers — Trident"
+  // Build a rich title from breadcrumb path.
+  // Example: "Navigation Model" -> "Navigation Model - Authoring Docs".
   const breadcrumbParts = await Promise.all(
     slug.map(async (_, i) => {
       const parentSlug = slug.slice(0, i + 1);
@@ -143,7 +143,7 @@ export default async function DocPage({ params }: DocPageProps) {
     notFound();
   }
 
-  const session = await auth();
+  const session = await getOptionalSession();
   let aclUser = null;
   if (session?.user) {
     const permissions = await prisma.userPermission.findMany({
